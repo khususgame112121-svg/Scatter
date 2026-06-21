@@ -1,0 +1,24 @@
+// Simbol yang tersedia
+const symbols = ["A", "K", "Q", "J", "SCATTER"];
+
+// Fungsi menghasilkan simbol acak
+function spin() {
+    return symbols[Math.floor(Math.random() * symbols.length)];
+}
+
+// Simulasi 5 reel
+let reels = [];
+for (let i = 0; i < 5; i++) {
+    reels.push(spin());
+}
+
+console.log("Hasil Spin:", reels);
+
+// Hitung jumlah SCATTER
+let scatterCount = reels.filter(symbol => symbol === "SCATTER").length;
+
+if (scatterCount >= 3) {
+    console.log("Bonus Free Spin aktif!");
+} else {
+    console.log("Belum mendapatkan bonus.");
+}
